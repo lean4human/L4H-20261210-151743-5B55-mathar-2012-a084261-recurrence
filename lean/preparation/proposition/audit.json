@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finset.range (n / 2 + 1) contains zero and ends at the natural quotient n / 2. For n = 0 the lone summand is choose(0,0) times 0 factorial.",
+      "clause": "sequence-definition",
+      "conclusion": "The Lean function returns the natural number given by the inclusive sum from zero through the natural quotient n / 2.",
+      "definitions": "The literal sum in OEIS FORMULA uses the binomial coefficient with lower entry 2k and the factorial of k. Lean uses n.choose (2 * k) * k.factorial.",
+      "dependencies": "Finset.range, Nat.choose, Nat.factorial and natural-number division suffice to express the literal defining sum.",
+      "hypotheses": "The sequence definition requires only that n is natural. The recurrence hypothesis of n at least three does not restrict the definition.",
+      "nonvacuity": "The sum includes the index zero for every natural n. In particular, the function defines a(0) as 1.",
+      "quantifiers": "The defining sum gives a value for every natural n, including zero. The index k is bound locally in the finite sum.",
+      "scope_and_credit": "Paul Barry is the OEIS entry author. The first FORMULA row supplies the defining sum used in the conjecture attributed to R. J. Mathar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admissible index is n = 3, with predecessor arguments 2, 1 and 0. Earlier indices fall outside the recurrence premise.",
+      "clause": "domain-and-onset",
+      "conclusion": "The recurrence is required at every index in this domain. No finite cutoff or analytic premise appears.",
+      "definitions": "The sequence starts at zero as in the OEIS offset. The predecessor arguments use natural subtraction under the lower bound.",
+      "dependencies": "This clause uses the natural-number order and natural subtraction to identify the three predecessor indices.",
+      "hypotheses": "The OEIS conjecture gives no onset. The frozen assumptions explicitly take n at least three to keep every predecessor index nonnegative.",
+      "nonvacuity": "The lower bound is attained at 3 and holds at every subsequent natural index, giving an unbounded domain.",
+      "quantifiers": "Lean binds every natural n and imposes the lower bound 3 ≤ n as the single premise of the recurrence.",
+      "scope_and_credit": "R. J. Mathar is credited for the recurrence dated 30 November 2012. The frozen n ≥ 3 convention is consistent with the source’s use of three predecessors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the third coefficient is −1 and the last coefficient is 1. The integer operations preserve both signs.",
+      "clause": "signed-integer-arithmetic",
+      "conclusion": "The residual is evaluated in the integers and equated to integer zero. Its third coefficient is the source coefficient −n+2.",
+      "definitions": "Lean casts n to the integers before computing 2 − n and n − 2. Each natural-valued term a084261 is cast to an integer before multiplication.",
+      "dependencies": "The integer casts and ring operations come from Mathlib. Natural subtraction only computes the predecessor arguments to the sequence.",
+      "hypotheses": "The lower bound n ≥ 3 serves the predecessor indices. No additional sign restriction is imposed on the integer coefficient 2 − n.",
+      "nonvacuity": "The negative third coefficient already occurs at the first admitted index. It remains a signed integer throughout the domain.",
+      "quantifiers": "At every admitted natural n, the same integer arithmetic applies to the four sequence values and the two variable coefficients.",
+      "scope_and_credit": "The signed interpretation preserves the negative and positive terms printed in Mathar’s OEIS formula and is explicit in the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first admissible index, the sequence values from the displayed sum are a(0)=1, a(1)=1, a(2)=2 and a(3)=4. The integer residual is 8−8−1+1=0.",
+      "clause": "universal-recurrence",
+      "conclusion": "The target asserts the equality to zero in Mathar’s direction with coefficients 2, −4, 2−n and n−2 at n, n−1, n−2 and n−3 respectively.",
+      "definitions": "All four evaluations use the single OEIS sequence defined by the same inclusive even-binomial factorial sum.",
+      "dependencies": "Target imports Mathlib for finite sums and arithmetic. The optional reference proof uses the fixed Trureturing result whose claim unfolds to the target.",
+      "hypotheses": "The only premise is 3 ≤ n. The sequence is fixed by definition throughout, and the claim requires no additional hypotheses or initial values.",
+      "nonvacuity": "The recurrence includes n = 3 and every later natural index. The upstream result is quantified over that entire domain.",
+      "quantifiers": "The frozen target is an implication for every natural n. It covers all n at least three and requires the displayed equality at each such n.",
+      "scope_and_credit": "The origin is Mathar’s OEIS A084261 conjecture. Trureturing proves the entire frozen claim. A081124 concerns a different sum and a different last coefficient.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf6b48fe296a52a95c015dac4f4fdbefdd9c6ad14b4546bf85ab8bfe3305e894",
+  "repository": "lean4human/L4H-20261210-151743-5B55-mathar-2012-a084261-recurrence",
+  "reviewer_operation": "site-review-RmqB7PFqFnvWfaDOcHU1WmQWJ9qBW_SA_lUy8OaJ2NM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The named conjecture in the fixed OEIS A084261 entry consists of the signed four-term equality (FORMULA, line 255), applied to the literal inclusive sum (line 245). The frozen clauses cover the complete sum, the natural domain and disclosed n ≥ 3 onset, the integer operations, and the universal equality in the stated direction. The alternate expression, generating functions and asymptotic expression are presented as formulas in the entry. The A081124 recurrence appears in a separate entry and uses a different sum and last coefficient.",
+  "source_digest": "fb5a170f875ac9ea5a9b3d0a06e87cccdec0d1bd1d7adc8918d394dbd461e06c",
+  "target_id": "proposition"
+}
