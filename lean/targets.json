@@ -24,6 +24,30 @@
           "value": "该递推式刻画了阶乘数列在奇数下标处插入零后，经二项变换所得数列的四个连续项之间的精确关系，为整个数列提供统一的算术递推关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum includes its endpoints even at n = 0. The recurrence starts at n = 3 with predecessor indices 2, 1 and 0.",
+        "correspondence": {
+          "conclusion": "The target is the signed equality 2a(n) − 4a(n−1) + (2−n)a(n−2) + (n−2)a(n−3) = 0 at each admitted index.",
+          "correspondence": "Unfolding the frozen sequence and target and the upstream a and claim exposes the same range, factors, quantifier, bound, casts and signed equality.",
+          "definitions": "The natural-valued sequence uses the inclusive k-range from zero to floor(n/2), binomial coefficient choose(n,2k), and k factorial.",
+          "hypotheses": "Every natural n at least three is within scope. The source leaves the onset unstated and the frozen text discloses the first index with all arguments nonnegative.",
+          "reviewer": "site-review-RmqB7PFqFnvWfaDOcHU1WmQWJ9qBW_SA_lUy8OaJ2NM",
+          "scope": "The registration covers the A084261 recurrence. The adjacent source entries give formulas, and A081124 has an independent conjecture with different sequence data.",
+          "source_statement": "OEIS A084261 FORMULA gives the literal defining sum at source.html line 245 and the recurrence attributed to R. J. Mathar at line 255."
+        },
+        "dependencies": "The target uses Mathlib. The separate submission cites the fixed Trureturing result for the definitionally matching whole proposition.",
+        "domains": "The sequence and its indices are natural. Signed coefficient arithmetic, cast sequence values and the recurrence equality are in the integers.",
+        "evidence": {
+          "audit_sha256": "48279fe7f6112d664e38345a27e3315018ea9be26abec2709c0f94cdf804ed66",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bf6b48fe296a52a95c015dac4f4fdbefdd9c6ad14b4546bf85ab8bfe3305e894"
+        },
+        "nonvacuity": "There is a sequence value at every natural index. The recurrence applies at 3 and every larger natural index.",
+        "preparer": "site-publication-b9ee0367a2b1cd4493bcaf8d2963134a7d1679b5",
+        "reviewer": "site-review-RmqB7PFqFnvWfaDOcHU1WmQWJ9qBW_SA_lUy8OaJ2NM",
+        "source_sha256": "fb5a170f875ac9ea5a9b3d0a06e87cccdec0d1bd1d7adc8918d394dbd461e06c",
+        "target_digest": "442ecb31dff735ab29d723cdfb47c650069db2e6f717320749d7bc3dfe0237bb"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "b9ee0367a2b1cd4493bcaf8d2963134a7d1679b5",
         "sha256": "fb5a170f875ac9ea5a9b3d0a06e87cccdec0d1bd1d7adc8918d394dbd461e06c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "442ecb31dff735ab29d723cdfb47c650069db2e6f717320749d7bc3dfe0237bb"
     }
   }
