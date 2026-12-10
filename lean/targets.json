@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151743-5B55-mathar-2012-a084261-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define a sequence of natural numbers by\n$$a(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2k}k!,\\qquad n\\in\\mathbb N.$$\nProve Mathar’s conjecture that for every natural number $n\\ge 3$,\n$$2a(n)-4a(n-1)+(2-n)a(n-2)+(n-2)a(n-3)=0.$$",
+          "title": "Mathar’s recurrence conjecture for OEIS A084261",
+          "value": "The recurrence expresses an exact relation between four consecutive values of the binomial transform of factorial numbers with zeros inserted at odd indices. It gives a uniform arithmetic recurrence for the entire sequence."
+        },
+        "zh": {
+          "statement": "定义自然数数列\n$$a(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2k}k!,\\qquad n\\in\\mathbb N.$$\n证明 Mathar 的猜想：对每个自然数 $n\\ge 3$，都有\n$$2a(n)-4a(n-1)+(2-n)a(n-2)+(n-2)a(n-3)=0.$$",
+          "title": "Mathar 关于 OEIS A084261 数列的递推猜想",
+          "value": "该递推式刻画了阶乘数列在奇数下标处插入零后，经二项变换所得数列的四个连续项之间的精确关系，为整个数列提供统一的算术递推关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "FORMULA, first formula (defining sum) and final formula (Mathar’s conjecture, 30 November 2012).",
+        "path": "README.md",
+        "prior_credit": "Paul Barry entered A084261 on 26 May 2003. R. J. Mathar proposed the recurrence on 30 November 2012. The fixed Trureturing theorem D5.S1.Recurrence.MatharA084261.result proves the entire recurrence for the literal defining sum at every natural index at least three. The displayed OEIS conjecture date provides the historical attribution.",
+        "revision": "b9ee0367a2b1cd4493bcaf8d2963134a7d1679b5",
+        "sha256": "fb5a170f875ac9ea5a9b3d0a06e87cccdec0d1bd1d7adc8918d394dbd461e06c"
+      },
+      "state": "preparing",
+      "target_digest": "442ecb31dff735ab29d723cdfb47c650069db2e6f717320749d7bc3dfe0237bb"
+    }
+  }
 }
